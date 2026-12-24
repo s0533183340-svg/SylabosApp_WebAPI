@@ -1,5 +1,4 @@
-﻿
-using BL;
+﻿using BL;
 using Entities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,7 +8,12 @@ namespace APII.Controllers;
 [Route("api/[controller]")]
 public class LibrarySubjectsController : ControllerBase
 {
-    private readonly LibrarySubjectBL _bl = new LibrarySubjectBL();
+    private readonly ILibrarySubjectBL _bl;
+
+    public LibrarySubjectsController(ILibrarySubjectBL bl)
+    {
+        _bl = bl;
+    }
 
     [HttpGet]
     public ActionResult<List<LibrarySubject>> Get()

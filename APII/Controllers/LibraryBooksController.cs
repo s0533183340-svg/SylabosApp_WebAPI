@@ -8,7 +8,12 @@ namespace APII.Controllers
     [Route("api/[controller]")]
     public class LibraryBooksController : ControllerBase
     {
-        private readonly LibraryBookBL _bl = new LibraryBookBL();
+        private readonly ILibraryBookBL _bl;
+
+        public LibraryBooksController(ILibraryBookBL bl)
+        {
+            _bl = bl;
+        }
 
         [HttpGet]
         public ActionResult<List<LibraryBook>> Get()

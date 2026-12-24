@@ -5,7 +5,7 @@ using Entities;
 
 namespace DAL
 {
-    public class LibrarySubjectDAL
+    public class LibrarySubjectDAL:ILibrarySubjectDAL
     {
         public List<LibrarySubject> GetAll()
         {

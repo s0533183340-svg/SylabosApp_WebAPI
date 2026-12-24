@@ -1,13 +1,17 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using DAL;
 using Entities;
 
 namespace BL
 {
-    public class LibrarySubjectBL
+    public class LibrarySubjectBL : ILibrarySubjectBL
     {
-        private readonly LibrarySubjectDAL _dal = new LibrarySubjectDAL();
+        private readonly ILibrarySubjectDAL _dal;
+
+        public LibrarySubjectBL(ILibrarySubjectDAL dal)
+        {
+            _dal = dal;
+        }
 
         public List<LibrarySubject> GetAll()
         {

@@ -4,9 +4,14 @@ using System.Collections.Generic;
 
 namespace BL
 {
-    public class LibraryBookBL
+    public class LibraryBookBL : ILibraryBookBL
     {
-        private readonly LibraryBookDAL _dal = new();
+        private readonly ILibraryBookDAL _dal;
+
+        public LibraryBookBL(ILibraryBookDAL dal)
+        {
+            _dal = dal;
+        }
 
         public List<LibraryBook> GetAll() => _dal.GetAll();
         public LibraryBook? GetById(int id) => _dal.GetById(id);
