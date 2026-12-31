@@ -13,7 +13,7 @@ namespace DAL
             return ctx.LibrarySubjects.ToList();
         }
 
-        public LibrarySubject GetById(int id)
+        public LibrarySubject? GetById(int id)
         {
             using var ctx = new LibraryContext();
             return ctx.LibrarySubjects.Find(id);

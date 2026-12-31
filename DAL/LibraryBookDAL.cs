@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAL
 {
@@ -9,13 +10,13 @@ namespace DAL
         public List<LibraryBook> GetAll()
         {
             using var db = new LibraryContext();
-            return db.LibraryBooks.ToList();
+            return db.LibraryBooks.Include(b => b.LibrarySubject).ToList();
         }
 
         public LibraryBook? GetById(int id)
         {
             using var db = new LibraryContext();
-            return db.LibraryBooks.FirstOrDefault(b => b.Id == id);
+            return db.LibraryBooks.Include(b => b.LibrarySubject).FirstOrDefault(b => b.Id == id);
         }
 
         public void AddNew(LibraryBook book)
@@ -46,6 +47,10 @@ namespace DAL
             using var db = new LibraryContext();
             var existing = db.LibraryBooks.FirstOrDefault(b => b.Id == id);
             if (existing == null) return false;
+
+            // מחיקת ההשאלות וההזמנות של הספר, כדי שלא יישארו רשומות יתומות
+            db.Loans.RemoveRange(db.Loans.Where(l => l.LibraryBookId == id));
+            db.Reservations.RemoveRange(db.Reservations.Where(r => r.LibraryBookId == id));
 
             db.LibraryBooks.Remove(existing);
             db.SaveChanges();

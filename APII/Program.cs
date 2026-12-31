@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Builder;
 using BL;
-using DAL;
 
 public class Program
 {
@@ -12,10 +11,15 @@ public class Program
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
-        builder.Services.AddScoped<ILibraryBookDAL, LibraryBookDAL>();
-        builder.Services.AddScoped<ILibrarySubjectDAL, LibrarySubjectDAL>();
-        builder.Services.AddScoped<ILibraryBookBL, LibraryBookBL>();
-        builder.Services.AddScoped<ILibrarySubjectBL, LibrarySubjectBL>();
+        // רישום BL, DAL ו-AutoMapper
+        builder.Services.AddLibraryServices();
+
+        // הרשאה לאתר ה-React לפנות לשרת
+        builder.Services.AddCors(options =>
+            options.AddDefaultPolicy(policy => policy
+                .WithOrigins("http://localhost:5173")
+                .AllowAnyHeader()
+                .AllowAnyMethod()));
 
         var app = builder.Build();
 
@@ -25,7 +29,13 @@ public class Program
             app.UseSwaggerUI();
         }
 
-        app.UseHttpsRedirection();
+        // בפיתוח ה-React פונה ב-http, והפניה ל-https הייתה חוסמת את הקריאות
+        if (!app.Environment.IsDevelopment())
+        {
+            app.UseHttpsRedirection();
+        }
+
+        app.UseCors();
 
         app.UseAuthorization();
 

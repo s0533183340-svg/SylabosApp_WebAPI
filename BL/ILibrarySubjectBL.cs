@@ -1,14 +1,14 @@
-﻿using System.Collections.Generic;
-using Entities;
+using System.Collections.Generic;
+using DTO;
 
 namespace BL
 {
     public interface ILibrarySubjectBL
     {
-        List<LibrarySubject> GetAll();
-        LibrarySubject GetById(int id);
-        void AddNew(LibrarySubject subject);
-        void Update(LibrarySubject subject);
+        List<LibrarySubjectDTO> GetAll();
+        LibrarySubjectDTO? GetById(int id);
+        LibrarySubjectDTO AddNew(LibrarySubjectDTO subject);
+        void Update(LibrarySubjectDTO subject);
         void Delete(int id);
     }
 }

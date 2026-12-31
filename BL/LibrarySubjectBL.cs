@@ -1,9 +1,12 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
+using System.Linq;
 using DAL;
+using DTO;
 using Entities;
 
 namespace BL
 {
+    // המרה בין Entity ל-DTO באמצעות פונקציות convert שנכתבו ידנית
     public class LibrarySubjectBL : ILibrarySubjectBL
     {
         private readonly ILibrarySubjectDAL _dal;
@@ -13,29 +16,51 @@ namespace BL
             _dal = dal;
         }
 
-        public List<LibrarySubject> GetAll()
+        public List<LibrarySubjectDTO> GetAll()
         {
-            return _dal.GetAll();
+            return _dal.GetAll().Select(ConvertToDTO).ToList();
         }
 
-        public LibrarySubject GetById(int id)
+        public LibrarySubjectDTO? GetById(int id)
         {
-            return _dal.GetById(id);
+            var subject = _dal.GetById(id);
+            return subject == null ? null : ConvertToDTO(subject);
         }
 
-        public void AddNew(LibrarySubject subject)
+        public LibrarySubjectDTO AddNew(LibrarySubjectDTO subject)
         {
-            _dal.AddNew(subject);
+            var entity = ConvertToEntity(subject);
+            entity.Id = 0; // המזהה נקבע במסד הנתונים
+            _dal.AddNew(entity);
+            return ConvertToDTO(entity);
         }
 
-        public void Update(LibrarySubject subject)
+        public void Update(LibrarySubjectDTO subject)
         {
-            _dal.Update(subject);
+            _dal.Update(ConvertToEntity(subject));
         }
 
         public void Delete(int id)
         {
             _dal.Delete(id);
+        }
+
+        private static LibrarySubjectDTO ConvertToDTO(LibrarySubject subject)
+        {
+            return new LibrarySubjectDTO
+            {
+                Id = subject.Id,
+                SubjectName = subject.SubjectName
+            };
+        }
+
+        private static LibrarySubject ConvertToEntity(LibrarySubjectDTO subject)
+        {
+            return new LibrarySubject
+            {
+                Id = subject.Id,
+                SubjectName = subject.SubjectName
+            };
         }
     }
 }

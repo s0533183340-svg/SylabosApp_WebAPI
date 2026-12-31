@@ -1,5 +1,5 @@
 ﻿using BL;
-using Entities;
+using DTO;
 using Microsoft.AspNetCore.Mvc;
 
 namespace APII.Controllers;
@@ -16,13 +16,13 @@ public class LibrarySubjectsController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult<List<LibrarySubject>> Get()
+    public ActionResult<List<LibrarySubjectDTO>> Get()
     {
         return _bl.GetAll();
     }
 
     [HttpGet("{id}")]
-    public ActionResult<LibrarySubject> GetById(int id)
+    public ActionResult<LibrarySubjectDTO> GetById(int id)
     {
         var subject = _bl.GetById(id);
 
@@ -33,19 +33,19 @@ public class LibrarySubjectsController : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult<LibrarySubject> CreateNew(LibrarySubject subject)
+    public ActionResult<LibrarySubjectDTO> CreateNew(LibrarySubjectDTO subject)
     {
-        _bl.AddNew(subject);
+        var created = _bl.AddNew(subject);
 
         return CreatedAtAction(
             nameof(GetById),
-            new { id = subject.Id },
-            subject
+            new { id = created.Id },
+            created
         );
     }
 
     [HttpPut("{id}")]
-    public IActionResult Update(int id, LibrarySubject subject)
+    public IActionResult Update(int id, LibrarySubjectDTO subject)
     {
         if (id != subject.Id)
             return BadRequest();

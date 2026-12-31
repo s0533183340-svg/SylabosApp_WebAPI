@@ -1,5 +1,5 @@
-﻿using BL;
-using Entities;
+using BL;
+using DTO;
 using Microsoft.AspNetCore.Mvc;
 
 namespace APII.Controllers
@@ -16,13 +16,13 @@ namespace APII.Controllers
         }
 
         [HttpGet]
-        public ActionResult<List<LibraryBook>> Get()
+        public ActionResult<List<LibraryBookDTO>> Get()
         {
             return _bl.GetAll();
         }
 
         [HttpGet("{id}")]
-        public ActionResult<LibraryBook> GetById(int id)
+        public ActionResult<LibraryBookDTO> GetById(int id)
         {
             var book = _bl.GetById(id);
             if (book == null) return NotFound();
@@ -30,17 +30,17 @@ namespace APII.Controllers
         }
 
         [HttpPost]
-        public ActionResult CreateNew(LibraryBook book)
+        public ActionResult<LibraryBookDTO> CreateNew(LibraryBookDTO book)
         {
-            _bl.AddNew(book);
-            return Ok(book);
+            var created = _bl.AddNew(book);
+            return Ok(created); // כולל ה-Id החדש שנוצר ב-SQL Server
         }
 
         [HttpPut("{id}")]
-        public ActionResult Update(int id, LibraryBook book)
+        public ActionResult Update(int id, LibraryBookDTO book)
         {
             if (!_bl.Update(id, book)) return NotFound();
-            return Ok(book);
+            return Ok(_bl.GetById(id));
         }
 
         [HttpDelete("{id}")]
